@@ -1,0 +1,432 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* NEXUS AI THEME VARIABLES */
+  --bg-deep: #020810;
+  --bg-card: rgba(6, 12, 28, 0.90);
+  --border: rgba(90, 130, 255, 0.15);
+  --border-glow: rgba(90, 160, 255, 0.50);
+  --accent-1: #4f8dff;
+  --accent-2: #7c5cfc;
+  --accent-3: #00d4ff;
+  --accent-grad: linear-gradient(135deg, #4f8dff 0%, #7c5cfc 100%);
+  --accent-ai: linear-gradient(135deg, #00d4ff 0%, #4f8dff 50%, #7c5cfc 100%);
+  --neon-cyan: #00d4ff;
+  --neon-purple: #bf5fff;
+  --text-primary: #e8eeff;
+  --text-secondary: rgba(180, 200, 255, 0.55);
+  --text-ai: #00d4ff;
+  --input-bg: rgba(10, 20, 50, 0.7);
+  --input-focus: rgba(0, 212, 255, 0.08);
+  --success: #42e8b8;
+  --danger: #ff5f7e;
+  --ai-glow: rgba(0, 212, 255, 0.15);
+
+  /* Fonts */
+  --font-orbitron: "Orbitron", sans-serif;
+  --font-outfit: "Outfit", sans-serif;
+  --font-jetbrains: "JetBrains Mono", monospace;
+
+  /* Fallbacks */
+  --background: var(--bg-deep);
+  --foreground: var(--text-primary);
+}
+
+@theme inline {
+  --font-sans: var(--font-outfit);
+  --font-display: var(--font-orbitron);
+  --font-mono: var(--font-jetbrains);
+}
+
+/* GLOBAL RESET */
+html,
+body {
+  min-height: 100vh;
+  display: flex;
+  font-family: var(--font-outfit);
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  flex-direction: column;
+}
+
+body {
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── NEXUS BACKGROUND LAYERS ── */
+.bg-deep-space {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 100% 80% at 0% 0%, rgba(0, 212, 255, 0.07) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 60% at 100% 0%, rgba(124, 92, 252, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(79, 141, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(2, 8, 16, 0.95) 0%, transparent 100%),
+    #020810;
+}
+
+.scanline-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 212, 255, 0.015) 2px,
+      rgba(0, 212, 255, 0.015) 4px);
+}
+
+.corner-beam {
+  position: fixed;
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.3), transparent);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.corner-tl {
+  top: 40px;
+  left: -50px;
+  transform: rotate(45deg);
+}
+
+.corner-tr {
+  top: 40px;
+  right: -50px;
+  transform: rotate(-45deg);
+}
+
+.corner-bl {
+  bottom: 40px;
+  left: -50px;
+  transform: rotate(-45deg);
+}
+
+.corner-br {
+  bottom: 40px;
+  right: -50px;
+  transform: rotate(45deg);
+}
+
+
+/* ── AI CARD ── */
+.nexus-card-wrapper {
+  position: relative;
+  z-index: 10;
+  width: min(440px, 94vw);
+  box-shadow:
+    0 0 0 1px rgba(0, 212, 255, 0.15),
+    0 0 40px rgba(0, 212, 255, 0.08),
+    0 0 80px rgba(79, 141, 255, 0.06),
+    0 32px 64px rgba(0, 0, 0, 0.5);
+  border-radius: 20px;
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.nexus-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 20px;
+  padding: 38px 40px 38px;
+  backdrop-filter: blur(40px) saturate(150%);
+  -webkit-backdrop-filter: blur(40px) saturate(150%);
+  position: relative;
+  overflow: hidden;
+}
+
+.nexus-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.6), rgba(124, 92, 252, 0.6), transparent);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
+}
+
+/* Corner Actions */
+.corner-bracket {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--neon-cyan);
+  opacity: 0.5;
+}
+
+.cb-tl {
+  top: 0;
+  left: 0;
+  border-right: none;
+  border-bottom: none;
+  border-radius: 6px 0 0 0;
+}
+
+.cb-tr {
+  top: 0;
+  right: 0;
+  border-left: none;
+  border-bottom: none;
+  border-radius: 0 6px 0 0;
+}
+
+.cb-bl {
+  bottom: 0;
+  left: 0;
+  border-right: none;
+  border-top: none;
+  border-radius: 0 0 0 6px;
+}
+
+.cb-br {
+  bottom: 0;
+  right: 0;
+  border-left: none;
+  border-top: none;
+  border-radius: 0 0 6px 0;
+}
+
+
+/* ── AI INPUT FIELD ── */
+.ai-field {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.ai-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  padding-left: 2px;
+}
+
+.ai-input-wrap {
+  position: relative;
+}
+
+.ai-input {
+  width: 100%;
+  padding: 14px 16px 14px 44px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-family: var(--font-outfit);
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ai-input option {
+  background: var(--bg-deep);
+  /* Force dark background for options */
+  color: var(--text-primary);
+  padding: 10px;
+}
+
+.ai-input:focus {
+  border-color: rgba(0, 212, 255, 0.6);
+  background: rgba(0, 212, 255, 0.06);
+  box-shadow:
+    0 0 0 3px rgba(0, 212, 255, 0.10),
+    0 0 20px rgba(0, 212, 255, 0.08);
+}
+
+/* Scanline Effect */
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.6), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ai-input:focus~.scan-line {
+  animation: scanLine 0.6s ease-out forwards;
+}
+
+.ai-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  font-size: 16px;
+  pointer-events: none;
+  transition: all 0.3s;
+}
+
+.ai-input:focus~.ai-icon {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 8px rgba(0, 212, 255, 0.8);
+}
+
+
+/* ── BUTTONS ── */
+.btn-ai {
+  width: 100%;
+  padding: 16px 24px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  background: var(--accent-ai);
+  color: #fff;
+  font-family: var(--font-orbitron);
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0, 212, 255, 0.25), 0 0 0 1px rgba(0, 212, 255, 0.15) inset;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-ai::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transform: skewX(-20deg);
+}
+
+.btn-ai:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 212, 255, 0.4);
+}
+
+.btn-ai:hover::after {
+  animation: shimmerSweep 0.6s ease forwards;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rotateSlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseGlow {
+
+  0%,
+  100% {
+    filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.6));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 20px rgba(0, 212, 255, 1));
+  }
+}
+
+@keyframes scanLine {
+  0% {
+    top: 0%;
+    opacity: 1;
+  }
+
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes shimmerSweep {
+  from {
+    left: -100%;
+  }
+
+  to {
+    left: 150%;
+  }
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes drawCheck {
+  from {
+    stroke-dashoffset: 100;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cardFlash {
+
+  0%,
+  100% {
+    border-color: rgba(0, 212, 255, 0.2);
+  }
+
+  50% {
+    border-color: rgba(0, 212, 255, 1);
+    box-shadow: 0 0 40px rgba(0, 212, 255, 0.4);
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .nexus-card-wrapper {
+    width: 92vw;
+    margin: 0 auto;
+  }
+
+  .nexus-card {
+    padding: 32px 24px;
+  }
+
+  .ai-brand {
+    flex-direction: column;
+    text-align: center;
+  }
+}

@@ -1,0 +1,206 @@
+/* Enhanced premium home page with badge, gradient text, and stats section */
+.home {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.heroSection {
+  text-align: center;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Added badge styling for premium look */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, rgba(0, 234, 255, 0.15), rgba(139, 92, 246, 0.15));
+  border: 1px solid rgba(0, 234, 255, 0.3);
+  border-radius: 50px;
+  font-size: 14px;
+  color: #00eaff;
+  backdrop-filter: blur(10px);
+}
+
+.title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffffff, #00cfff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+/* Added gradient text for secondary highlight */
+.gradient {
+  display: block;
+  background: linear-gradient(135deg, #00cfff, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.primaryButton,
+.secondaryButton {
+  padding: 16px 40px;
+  border-radius: 16px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.primaryButton {
+  background: linear-gradient(135deg, #00cfff 0%, #00a8cc 100%);
+  color: #0b0f19;
+  box-shadow: 0 0 20px rgba(0, 207, 255, 0.4);
+}
+
+.primaryButton:hover {
+  box-shadow: 0 0 40px rgba(0, 207, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Added arrow styling for button */
+.arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.primaryButton:hover .arrow {
+  transform: translateX(4px);
+}
+
+.secondaryButton {
+  background: transparent;
+  color: #00cfff;
+  border: 2px solid #00cfff;
+  box-shadow: inset 0 0 20px rgba(0, 207, 255, 0.1);
+}
+
+.secondaryButton:hover {
+  background: rgba(0, 207, 255, 0.1);
+  box-shadow: inset 0 0 30px rgba(0, 207, 255, 0.2);
+}
+
+/* Added stats section styling */
+.stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.statValue {
+  font-size: 28px;
+  font-weight: 700;
+  color: #00cfff;
+}
+
+.statLabel {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.featuresSection {
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Added features title styling */
+.featuresTitle {
+  font-size: 2.25rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 48px 0;
+  background: linear-gradient(135deg, #ffffff, #00cfff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+@media (max-width: 768px) {
+  .home {
+    padding: 40px 20px;
+    gap: 60px;
+  }
+
+  .title {
+    font-size: 2.5rem;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+  }
+
+  .buttonGroup {
+    gap: 12px;
+    flex-direction: column;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    padding: 12px 32px;
+    font-size: 1rem;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .stats {
+    gap: 20px;
+  }
+
+  .featuresTitle {
+    font-size: 1.75rem;
+  }
+}

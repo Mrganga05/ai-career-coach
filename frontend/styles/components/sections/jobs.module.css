@@ -1,0 +1,152 @@
+/* Enhanced with card layout and match progress bar styling */
+.section {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 207, 255, 0.2);
+  border-radius: 16px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Changed from table layout to card grid layout */
+.jobsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.jobCard {
+  padding: 20px;
+  background: rgba(11, 15, 25, 0.6);
+  border: 1px solid rgba(0, 207, 255, 0.2);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.jobCard:hover {
+  border-color: rgba(0, 207, 255, 0.4);
+  box-shadow: 0 0 20px rgba(0, 207, 255, 0.15);
+}
+
+.jobHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.jobTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #00cfff;
+  margin: 0;
+}
+
+.jobCompany {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 4px 0 0 0;
+}
+
+.matchBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 207, 255, 0.15);
+  border: 1px solid rgba(0, 207, 255, 0.4);
+  border-radius: 8px;
+  padding: 6px 12px;
+}
+
+.matchText {
+  font-weight: 600;
+  color: #00cfff;
+}
+
+/* Added match progress bar */
+.matchBar {
+  width: 100%;
+  height: 8px;
+  background: rgba(0, 207, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.matchProgress {
+  height: 100%;
+  background: linear-gradient(90deg, #00cfff, #00a8cc);
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(0, 207, 255, 0.5);
+}
+
+.jobLocation {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+/* Added missing skills section styling */
+.missingSkills {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.missingLabel {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.skillTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.missingSkill {
+  display: inline-block;
+  background: rgba(255, 100, 100, 0.15);
+  border: 1px solid rgba(255, 100, 100, 0.3);
+  color: #ff6464;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 20px;
+  }
+
+  .title {
+    font-size: 1.1rem;
+  }
+
+  .jobCard {
+    padding: 16px;
+  }
+
+  .jobHeader {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .matchBadge {
+    width: 100%;
+    text-align: center;
+  }
+}

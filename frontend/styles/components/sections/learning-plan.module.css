@@ -1,0 +1,78 @@
+/* styles/sections/learningplan.module.css */
+
+.learningPlan {
+  background: rgba(15, 20, 35, 0.6);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 2rem;
+  color: #e2e8f0;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.05);
+  transition: all 0.3s ease;
+  min-height: 250px;
+}
+
+.learningPlan:hover {
+  border-color: rgba(0, 255, 255, 0.4);
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.1);
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #00eaff;
+  text-shadow: 0 0 10px rgba(0, 234, 255, 0.5);
+  margin-bottom: 1rem;
+}
+
+.placeholder {
+  font-size: 0.95rem;
+  color: #94a3b8;
+  text-align: center;
+  padding: 1rem;
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.1);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  transition: all 0.2s ease-in-out;
+}
+
+.step:hover {
+  transform: scale(1.02);
+  background: rgba(0, 255, 255, 0.07);
+  border-color: rgba(0, 255, 255, 0.3);
+}
+
+.stepNumber {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #00eaff;
+  background: rgba(0, 255, 255, 0.1);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+.step p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}

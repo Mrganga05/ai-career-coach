@@ -1,0 +1,54 @@
+.section {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 207, 255, 0.2);
+  border-radius: 16px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.skillsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skillBadge {
+  padding: 10px 18px;
+  background: rgba(0, 207, 255, 0.15);
+  border: 1px solid rgba(0, 207, 255, 0.4);
+  border-radius: 20px;
+  color: #00cfff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.skillBadge:hover {
+  background: rgba(0, 207, 255, 0.25);
+  border-color: #00cfff;
+  box-shadow: 0 0 15px rgba(0, 207, 255, 0.3);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 20px;
+  }
+
+  .title {
+    font-size: 1.1rem;
+  }
+
+  .skillBadge {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+}

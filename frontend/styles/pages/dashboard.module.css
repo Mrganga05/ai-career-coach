@@ -1,0 +1,126 @@
+/* Enhanced header with user avatar and details section */
+.dashboard {
+  min-height: 100vh;
+  display: flex;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.mainContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  margin-left: 260px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 40px;
+  background: rgba(11, 15, 25, 0.8);
+  border-bottom: 1px solid rgba(0, 207, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Added avatar styling */
+.avatar {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #00cfff, #8b5cf6);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0b0f19;
+  font-weight: 700;
+  font-size: 18px;
+  box-shadow: 0 0 20px rgba(0, 207, 255, 0.3);
+}
+
+/* Added user details section */
+.userDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.userLabel {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.userEmail {
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.logoutButton {
+  background: transparent;
+  border: 1px solid rgba(0, 207, 255, 0.3);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  color: #ff5757;
+  border-color: rgba(255, 87, 87, 0.3);
+}
+
+.logoutButton:hover {
+  border-color: #ff5757;
+  background: rgba(255, 87, 87, 0.1);
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+  padding: 40px;
+  grid-template-rows: auto auto;
+}
+
+.contentGrid > div:nth-child(2) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1200px) {
+  .contentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .contentGrid > div:nth-child(2) {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .mainContent {
+    margin-left: 0;
+  }
+
+  .header {
+    padding: 16px 20px;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .contentGrid {
+    padding: 20px;
+    gap: 20px;
+  }
+}

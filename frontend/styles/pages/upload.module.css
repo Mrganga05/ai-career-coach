@@ -1,0 +1,239 @@
+/* Enhanced with error message and file preview styling */
+.uploadPage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 20px;
+  gap: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.backButton {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 207, 255, 0.1);
+  color: #00cfff;
+  border: 1px solid rgba(0, 207, 255, 0.3);
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  width: fit-content;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.backButton:hover {
+  background: rgba(0, 207, 255, 0.2);
+  border-color: rgba(0, 207, 255, 0.6);
+}
+
+.uploadContainer {
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #00cfff 0%, #00cfff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+}
+
+/* Added subtitle styling */
+.subtitle {
+  font-size: 1rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  margin: -24px 0 0 0;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.label {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.emailInput {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 2px solid rgba(0, 207, 255, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.emailInput:focus {
+  outline: none;
+  border-color: #00cfff;
+  background: rgba(0, 207, 255, 0.1);
+  box-shadow: 0 0 20px rgba(0, 207, 255, 0.2);
+}
+
+.uploadZone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 60px 30px;
+  border: 2px dashed rgba(0, 207, 255, 0.5);
+  border-radius: 16px;
+  background: rgba(0, 207, 255, 0.05);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 250px;
+  position: relative;
+}
+
+.uploadZone.active {
+  border-color: #00cfff;
+  background: rgba(0, 207, 255, 0.15);
+  box-shadow: 0 0 30px rgba(0, 207, 255, 0.2);
+}
+
+.uploadZone.uploaded {
+  border: 2px solid #00cfff;
+  background: rgba(0, 207, 255, 0.1);
+  box-shadow: 0 0 30px rgba(0, 207, 255, 0.3);
+}
+
+/* Added hidden file input */
+.fileInput {
+  display: none;
+}
+
+.uploadIcon {
+  font-size: 3rem;
+}
+
+.successIcon {
+  font-size: 3rem;
+  color: #00cfff;
+}
+
+.uploadText {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.uploadSubtext {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.skillsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.skillsTitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Added file size display */
+.fileSize {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+.skillsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skillChip {
+  padding: 8px 16px;
+  background: rgba(0, 207, 255, 0.15);
+  border: 1px solid rgba(0, 207, 255, 0.4);
+  border-radius: 20px;
+  color: #00cfff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+/* Added error message styling */
+.errorMessage {
+  padding: 14px 16px;
+  background: rgba(255, 87, 87, 0.1);
+  border: 1px solid rgba(255, 87, 87, 0.3);
+  border-radius: 10px;
+  color: #ff5757;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.analyzeButton {
+  padding: 14px 40px;
+  background: linear-gradient(135deg, #00cfff 0%, #00a8cc 100%);
+  color: #0b0f19;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(0, 207, 255, 0.4);
+  font-family: inherit;
+  margin-top: 16px;
+}
+
+.analyzeButton:hover:not(:disabled) {
+  box-shadow: 0 0 40px rgba(0, 207, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+.analyzeButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .uploadContainer {
+    gap: 24px;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .uploadZone {
+    padding: 40px 16px;
+  }
+
+  .uploadIcon {
+    font-size: 2.5rem;
+  }
+}
